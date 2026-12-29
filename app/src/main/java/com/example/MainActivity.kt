@@ -68,6 +68,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -78,9 +79,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -209,12 +210,11 @@ private fun TaraqqubAppRoot() {
 
     val user = currentUser
     val view = LocalView.current
-    DisposableEffect(user == null) {
+    SideEffect {
         val window = context.findActivity()?.window
-        if (window != null) {
+        if (window != null && user == null) {
             WindowInsetsControllerCompat(window, view).isAppearanceLightStatusBars = false
         }
-        onDispose {}
     }
 
     var showSplash by rememberSaveable { mutableStateOf(true) }
@@ -325,12 +325,11 @@ private fun TaraqqubAuthenticatedShell(
     // Edge-to-edge contrast: white status icons on Midnight Lapis stage (LIVE), dark icons on light tabs
     val view = LocalView.current
     val isDarkTop = currentDest == TaraqqubDestination.LIVE
-    DisposableEffect(isDarkTop) {
+    SideEffect {
         val window = context.findActivity()?.window
         if (window != null) {
             WindowInsetsControllerCompat(window, view).isAppearanceLightStatusBars = !isDarkTop
         }
-        onDispose {}
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -543,7 +542,10 @@ private fun FloatingPillBottomBar(
                         tint = iconTint,
                         modifier = Modifier
                             .size(24.dp)
-                            .scale(iconScale)
+                            .graphicsLayer {
+                                scaleX = iconScale
+                                scaleY = iconScale
+                            }
                     )
                 }
             }

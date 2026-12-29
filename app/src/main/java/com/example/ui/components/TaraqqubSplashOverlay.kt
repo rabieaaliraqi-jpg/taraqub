@@ -38,17 +38,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import com.example.R
@@ -112,10 +113,11 @@ fun TaraqqubSplashOverlay(
             label = "aura_alpha"
         )
 
+        val latestOnFinished by rememberUpdatedState(onFinished)
         LaunchedEffect(Unit) {
             entered = true
             delay(1550L)
-            onFinished()
+            latestOnFinished()
         }
 
         Box(
@@ -149,8 +151,11 @@ fun TaraqqubSplashOverlay(
                     Box(
                         modifier = Modifier
                             .size(164.dp)
-                            .scale(auraScale)
-                            .alpha(auraAlpha)
+                            .graphicsLayer {
+                                scaleX = auraScale
+                                scaleY = auraScale
+                                alpha = auraAlpha
+                            }
                             .background(
                                 Brush.radialGradient(
                                     listOf(CamelGold.copy(alpha = 0.65f), Color.Transparent)
@@ -161,8 +166,11 @@ fun TaraqqubSplashOverlay(
                     Box(
                         modifier = Modifier
                             .size(116.dp)
-                            .scale(logoScale)
-                            .alpha(logoAlpha)
+                            .graphicsLayer {
+                                scaleX = logoScale
+                                scaleY = logoScale
+                                alpha = logoAlpha
+                            }
                             .shadow(
                                 elevation = 24.dp,
                                 shape = RoundedCornerShape(30.dp),
@@ -187,8 +195,8 @@ fun TaraqqubSplashOverlay(
                     style = MaterialTheme.typography.displayLarge,
                     color = OnEmerald,
                     modifier = Modifier
-                        .alpha(logoAlpha)
-                        .offset(y = titleOffsetY.dp)
+                        .graphicsLayer { alpha = logoAlpha }
+                        .offset { IntOffset(0, titleOffsetY.dp.roundToPx()) }
                 )
             }
 
@@ -198,7 +206,7 @@ fun TaraqqubSplashOverlay(
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
                     .padding(bottom = 28.dp)
-                    .alpha(logoAlpha),
+                    .graphicsLayer { alpha = logoAlpha },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {

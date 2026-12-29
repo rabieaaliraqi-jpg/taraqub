@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -544,7 +546,8 @@ fun SettingsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(AlabasterCanvas)
-            .statusBarsPadding(),
+            .statusBarsPadding()
+            .imePadding(),
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 108.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -724,6 +727,7 @@ fun SettingsScreen(
                                         Surface(
                                             modifier = Modifier
                                                 .weight(1f)
+                                                .heightIn(min = 48.dp)
                                                 .clickable { onUpdateRoundWinnerLimit(preset) }
                                                 .testTag("winner_limit_preset_$preset"),
                                             shape = RoundedCornerShape(10.dp),

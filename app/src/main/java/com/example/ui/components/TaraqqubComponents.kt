@@ -60,12 +60,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -78,6 +77,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -161,8 +161,12 @@ fun LiveStatusBadge(
             Box(
                 modifier = Modifier
                     .size(8.dp)
-                    .scale(if (isPulsing) pulseScale else 1f)
-                    .alpha(if (isPulsing) pulseAlpha else 1f)
+                    .graphicsLayer {
+                        val s = if (isPulsing) pulseScale else 1f
+                        scaleX = s
+                        scaleY = s
+                        alpha = if (isPulsing) pulseAlpha else 1f
+                    }
                     .background(dotColor, CircleShape)
             )
             Text(
@@ -278,7 +282,10 @@ fun BroadcastSafeAnswerCard(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .scale(emblemScale)
+                        .graphicsLayer {
+                            scaleX = emblemScale
+                            scaleY = emblemScale
+                        }
                         .background(badgeBg, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
@@ -415,7 +422,7 @@ fun BroadcastSafeAnswerCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(49.dp)
-                            .offset(y = peekOffset),
+                            .offset { IntOffset(0, peekOffset.roundToPx()) },
                         shape = RoundedCornerShape(14.dp),
                         color = CamelGoldSoft,
                         border = BorderStroke(1.2.dp, CamelGold.copy(alpha = 0.7f))
@@ -1012,7 +1019,7 @@ fun TaraqqubTactileButton(
             modifier = Modifier
                 .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
                 .height(faceHeight)
-                .offset(y = pressOffset)
+                .offset { IntOffset(0, pressOffset.roundToPx()) }
                 .clip(shape),
             shape = shape,
             color = effectiveContainer,
@@ -1110,7 +1117,7 @@ fun TaraqqubTactileIconButton(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(faceHeight)
-                .offset(y = pressOffset),
+                .offset { IntOffset(0, pressOffset.roundToPx()) },
             shape = shape,
             color = containerColor,
             border = BorderStroke(1.1.dp, borderColor)
